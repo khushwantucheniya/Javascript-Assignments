@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 30px;
+            background: #f0f4ff;
+        }
+        h2{
+            text-align: center;
+            color: #333;
+        }
+        table{
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+            background: white;
+            box-shadow: 0 4px 12px #0002;
+            border-radius: 10px ;
+            overflow: hidden;
+        }
+        th{
+            background: #4f46e5;
+            color: white;
+            padding: 14px;
+            font-size: 16px;
+
+        }
+        td{
+            text-align: center;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover{
+            background: #e0e7ff;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Details Table</h2>
+    <table id="tab"></table>
+    <script>
+        let student = [
+            [1 , "Akshita" , "BCA" , "Ajmer" , 9999999999],
+            [2 , "Rishita" , "BCA" , "Kota" , 1010101010],
+            [3 , "Jaya" , "BBA" , "Udaipur" , 1111111111],
+            [4 , "Virat" , "BBA" , "Beawer" , 9090909090],
+            [5 , "Anushka" , "B.VOC" , "Barmer" , 9365412589],
+            [6 , "Anisha" , "B.VOC" , "Bar" , 9876543210],
+            [7 , "Ram" , "B.Tech" , "Jodhpur" , 1234567999],
+            [8 , "Shyam" , "BBA" , "Bikaner" , 6549873214],
+            [9 , "Rahul" , "BCA" , "Ajmer" , 7894561330],
+            [10 , "Vedant" , "B.Com" , "Sarwar" , 8796541330],
+            [11 , "Tanishq" , "B.Com" , "Kekri" , 3021564794],
+            [12 , "Rehman" , "BCA" , "Tonk" , 9874563214],
+            [13 , "Bhavesh" , "BCA" , "Jaipur" , 1478523699],
+            [14 , "Bharat" , "BBA" , "kota" , 9877456321],
+            [15 , "Bhavya" , "BBA" , "Barmer" , 1122334455],
+            [16 , "Dilkhush" , "BCA" , "Jhalawar" , 3698521478],
+            [17 , "Divya" , "B.Com" , "Ajmer" , 2587413691],
+            [18 , "Divynash" , "BCA" , "Delhi" , 9874563214],
+            [19 , "Jaishree" , "BCA" , "Chennai" , 7412589632],
+            [20 , "Daksh" , "BCA" , "Ajmer" , 2365147892]
+        ];
+        let header = ["Student ID " , "Student Name" , "Student Class" , "Student City" , "Student Contact"];
+        let table = document.getElementById("tab")
+        let row = ""
+        for(let head of header){
+            row+=`<th>${head}<\th>`
+        }
+        table.innerHTML = row
+        for(let i = 0; i<student.length;i++){
+            let row = "<tr>"
+                for(let j = 0; j<student[i].length;j++){
+                    row += `<td>${student[i][j]}</td>`
+                }
+                row+="</tr>"
+                table.innerHTML+=row
+        }
+    </script>
+</body>
+</html>
